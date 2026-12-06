@@ -2,10 +2,22 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<!-- Publicado automaticamente pelo GitHub + Netlify (teste em 2026-12-06) -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fagion Analytics</title>
 <meta name="description" content="Dashboards simples para pequenas empresas, clínicas e estética: entenda seus números em 5 minutos por dia.">
+<meta name="theme-color" content="#0a0a0a">
+<!-- TODO: troque SEU-DOMINIO pelo endereço do site (o WhatsApp só mostra a imagem com URL absoluta) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Fagion Analytics">
+<meta property="og:title" content="Fagion Analytics · Você trabalha muito. Mas sabe se está lucrando?">
+<meta property="og:description" content="Painéis simples para pequenas empresas, clínicas e estética. Diagnóstico gratuito pelo WhatsApp.">
+<meta property="og:url" content="https://SEU-DOMINIO/">
+<meta property="og:image" content="https://SEU-DOMINIO/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='5' y='24' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23f2f2ee'%3Ef%3C/text%3E%3Crect x='19' y='19' width='6' height='6' fill='%23a9da4b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -18,7 +30,7 @@
    LAYOUT título em largura total, painel embaixo; blocos retos, sem cantos arredondados */
 :root{color-scheme:dark;--bg:#0a0a0a;--glow:#12150e;--panel:#111310;--panel2:#171a15;--line:#262923;--ink:#f2f2ee;--mute:#9a9c95;--lime:#a9da4b;--g1:#3a3d36;--g2:#5c5f57;--g3:#83867d}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.02;letter-spacing:-.025em;text-wrap:balance;margin:0;font-weight:700}
 h2{font-size:clamp(30px,4vw,46px)}
@@ -71,7 +83,7 @@ nav .btn{min-height:44px;padding:0 16px;font-size:12px}
     <div><span class="mono lbl">/ Gestão com dados</span><h1>Você trabalha muito. Mas sabe se está lucrando<span class="pt">?</span></h1></div>
     <div>
       <p class="lead">Transformo os números que sua empresa já tem em um painel simples, que você entende em 5 minutos por dia. Sem planilha bagunçada, sem decidir no achismo.</p>
-      <div class="acts"><a class="btn" href="https://wa.me/5519992309687?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20diagn%C3%B3stico%20gratuito." target="_blank" rel="noopener">↳ Diagnóstico gratuito no WhatsApp</a><a class="btn ghost" href="#entrega">Ver exemplo</a></div>
+      <div class="acts"><a class="btn" href="https://wa.me/5519992309687?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20diagn%C3%B3stico%20gratuito." target="_blank" rel="noopener">↳ Diagnóstico gratuito no WhatsApp</a><a class="btn ghost" href="#exemplo">Ver exemplo</a></div>
     </div>
   </div>
 </div></header>
@@ -110,10 +122,15 @@ nav .btn{min-height:44px;padding:0 16px;font-size:12px}
 .agenda i.h{background:var(--g1);border:0}
 .agenda span{text-align:center}
 .agenda+.note{margin-top:14px}
+.legend{display:flex;gap:14px;margin-top:10px;font:12px "IBM Plex Mono",monospace;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;display:inline-block;background:var(--g3)}
+.legend i.h{background:var(--g1)}
+.legend i.l{background:var(--panel2);border:1px dashed var(--g2)}
 @media(max-width:900px){.bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bgrid>.cell:nth-of-type(1){grid-column:1/-1;border-right:0}}
 @media(max-width:600px){.bgrid,.kpis{grid-template-columns:minmax(0,1fr)}.cell{border-right:0}.kpis .cell{padding:14px 20px}}
 </style>
-<section class="band boardband" aria-label="Exemplo de painel"><div class="wrap">
+<section class="band boardband" id="exemplo" aria-label="Exemplo de painel"><div class="wrap">
   <div class="board">
     <div class="bhead mono"><b>Clínica Bem Estar · painel do mês</b><span class="tag">Novembro</span><span class="tag">Exemplo · números fictícios</span></div>
     <div class="bgrid">
@@ -124,7 +141,7 @@ nav .btn{min-height:44px;padding:0 16px;font-size:12px}
       </div>
       <div class="cell"><h3>Faturamento por mês, R$ mil</h3><div class="cols" id="cols"></div><p class="note">Melhor mês do ano, puxado por pacotes de fim de ano.</p></div>
       <div class="cell"><h3>Margem por procedimento</h3><div class="rows" id="proc"></div></div>
-      <div class="cell"><h3>Ocupação da agenda</h3><div class="agenda" id="agenda"></div><p class="note">Terça à tarde tem horários sobrando: bom momento para uma promoção.</p></div>
+      <div class="cell"><h3>Ocupação da agenda</h3><div class="agenda" id="agenda"></div><div class="legend"><span><i></i>Cheio</span><span><i class="h"></i>Parcial</span><span><i class="l"></i>Livre</span></div><p class="note">Terça à tarde tem horários sobrando: bom momento para uma promoção.</p></div>
     </div>
   </div>
 </div></section>
@@ -141,7 +158,13 @@ nav .btn{min-height:44px;padding:0 16px;font-size:12px}
 </style>
 <section class="band dor"><div class="wrap g">
   <div><span class="mono lbl">/ O problema</span><h2>Se você se reconhece aqui, eu posso ajudar<span class="pt">.</span></h2><p class="s">Pequenos negócios quase sempre têm os dados. O que falta é tempo para olhar para eles do jeito certo.</p></div>
-  <ul id="dores"></ul>
+  <ul>
+    <li><span>01</span>Fecha o mês sem saber direito quanto sobrou no caixa.</li>
+    <li><span>02</span>Vende bem, mas não sabe qual serviço ou produto realmente dá lucro.</li>
+    <li><span>03</span>Tem sistema, maquininha e planilha, e nenhum deles conversa entre si.</li>
+    <li><span>04</span>Toma decisões de preço, promoção e equipe no feeling.</li>
+    <li><span>05</span>Não tem orçamento para um analista de dados fixo.</li>
+  </ul>
 </div></section>
 
 <style>
@@ -202,7 +225,7 @@ nav .btn{min-height:44px;padding:0 16px;font-size:12px}
     <div><div class="k">5 min</div><h3>Por dia, e pronto</h3><p>Só os indicadores que fazem diferença para o seu tipo de negócio.</p></div>
     <div><div class="k">1</div><h3>Base única</h3><p>Sistema, maquininha e planilhas organizados num lugar só.</p></div>
     <div><div class="k">24h</div><h3>No celular</h3><p>Acesse o painel de onde estiver, na hora em que precisar.</p></div>
-    <div><div class="k">0</div><h3>Ferramenta para aprender</h3><p>Eu explico tudo na entrega e você passa a ler sozinho.</p></div>
+    <div><div class="k">Zero</div><h3>Curso necessário</h3><p>Eu explico tudo na entrega e você passa a ler sozinho.</p></div>
   </div>
 </div></section>
 
@@ -259,7 +282,7 @@ footer .logo{font-size:22px;color:var(--ink);margin:0}
 </style>
 <footer class="band" style="padding-block:30px"><div class="wrap">
   <span class="logo">fagion<span class="pt">.</span></span>
-  <span class="mono" style="font-size:11px">Transformamos dados em decisões</span>
+  <span class="mono" style="font-size:11px">Dados que viram decisões</span>
   <a class="mono" style="font-size:11px" href="https://wa.me/5519992309687?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20o%20diagn%C3%B3stico%20gratuito." target="_blank" rel="noopener">(19) 99230-9687</a>
   <a class="mono" style="font-size:11px" href="https://www.instagram.com/fagionanalytics/" target="_blank" rel="noopener">@fagionanalytics</a>
   <span class="mono" style="font-size:11px" id="ano"></span>
@@ -287,9 +310,6 @@ footer .logo{font-size:22px;color:var(--ink);margin:0}
   let ag='<span></span>'+dias.map(d=>`<span>${d}</span>`).join('');
   ag+=turnos.map(t=>`<span style="text-align:left;padding-right:6px">${t[0]}</span>`+t[1].map(c=>`<i class="${c}"></i>`).join('')).join('');
   document.getElementById('agenda').innerHTML=ag;
-
-  const dores=["Fecha o mês sem saber direito quanto sobrou no caixa.","Vende bem, mas não sabe qual serviço ou produto realmente dá lucro.","Tem sistema, maquininha e planilha, e nenhum deles conversa entre si.","Toma decisões de preço, promoção e equipe no feeling.","Não tem orçamento para um analista de dados fixo."];
-  document.getElementById('dores').innerHTML=dores.map((d,i)=>`<li><span>0${i+1}</span>${d}</li>`).join('');
 
   document.getElementById('ano').textContent='© '+new Date().getFullYear();
 }
